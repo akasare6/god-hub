@@ -4,7 +4,7 @@
 -- ============================================
 
 -- ============================================
--- HWID認証システム
+-- HWID認証
 -- ============================================
 local function getHWID()
     local success, result = pcall(function()
@@ -34,7 +34,7 @@ if not isWhitelisted() then
 end
 
 -- ============================================
--- ロガー完全削除 + ライブラリ読み込み
+-- ライブラリ読み込み
 -- ============================================
 local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Orion/main/source"))()
 
@@ -123,7 +123,7 @@ local Settings = {
 }
 
 -- ============================================
--- 内部状態管理
+-- 内部状態
 -- ============================================
 local State = {
     IsCharacterInRagdoll = false, noclipRunning = false, noclipLoop = nil, isBarrierRunning = false,
@@ -159,7 +159,7 @@ function FTAP.Velocity(part, vel) if not part then return end local bv = Instanc
 function FTAP.DestroyGrabLine(part) if not part then return end pcall(function() destroyGrabLineEvent:FireServer(part) end) end
 
 -- ============================================
--- グラブ機能（完全版）
+-- グラブ機能
 -- ============================================
 local GrabFeature = {}
 
@@ -266,7 +266,7 @@ function GrabFeature.toggleNoclip(enabled) if enabled then if State.loops.noclip
 Workspace.ChildAdded:Connect(function(child) if child.Name == "GrabParts" then task.spawn(function() GrabFeature.onGrabPartAdded_ThrowStrength(child) GrabFeature.onGrabPartsAdded_FTAP(child) end) end end)
 
 -- ============================================
--- アンチ機能（完全版）
+-- アンチ機能
 -- ============================================
 local AntiFeature = {}
 
@@ -620,7 +620,7 @@ function PvPFeature.GetAutoGrabTarget()
 end
 
 -- ============================================
--- Loop機能（KillAll/BringAll/TargetKill）
+-- Loop機能
 -- ============================================
 local LoopFeature = {}
 
